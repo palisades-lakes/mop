@@ -29,6 +29,7 @@
       (println ~msg (float msec#) "ms")
       ret#))
   ([expr] `(time (str (quote ~@expr)) ~expr)))
+;;---------------------------------------------------------------------
 ;; like clojure.core.time, but reports results rounded to seconds
 ;; and minutes
 (defmacro seconds

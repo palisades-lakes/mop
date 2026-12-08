@@ -1,16 +1,15 @@
 package mop.java.cmplx;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * AKA '(Abstract) Edge'. An ordered pair of distinct zero simplexes.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-11-19
+ * @version 2026-12-08
  */
 public final record DirectedOneSimplex (ZeroSimplex z0,
-                                       ZeroSimplex z1)
+                                        ZeroSimplex z1)
   implements Cell, Comparable<DirectedOneSimplex> {
 
   //--------------------------------------------------------------------
@@ -52,9 +51,15 @@ public final record DirectedOneSimplex (ZeroSimplex z0,
   public final String toString () { return z0() + "->" + z1(); }
 
   @Override
-  public final int hashCode () { return Objects.hash(z0(),z1()); }
+  public final int hashCode () {
+    //return Objects.hash(z0(),z1()); }
+  int h = 17;
+  h += 31*z0().hashCode();
+  h += 31*z1().hashCode();
+    return h; }
 
-  @Override
+
+@Override
   public final boolean equals (final Object that) {
     assert that instanceof Cell;
     return equivalent((Cell) that); }

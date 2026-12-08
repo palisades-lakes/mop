@@ -1,14 +1,13 @@
 package mop.java.cmplx;
 
 import java.util.List;
-import java.util.Objects;
 
 /** AKA '(Abstract) Face'.
  * An oriented (ordered up to circular permutation)
  * triple of zero simplexes.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-11-19
+ * @version 2026-12-08
  */
 public final class TwoSimplex
   implements Cell, Comparable<TwoSimplex> {
@@ -78,7 +77,14 @@ public final class TwoSimplex
 
   @Override
   public final int hashCode () {
-    return Objects.hash(z0(), z1(), z2()); }
+//    return Objects.hash(z0(), z1(), z2());
+    //return Objects.hash(z0(),z1()); }
+    int h = 17;
+    h += 31*z0().hashCode();
+    h += 31*z1().hashCode();
+    h += 31*z2().hashCode();
+    return h; }
+
 
   @Override
   public final boolean equals (final Object that) {

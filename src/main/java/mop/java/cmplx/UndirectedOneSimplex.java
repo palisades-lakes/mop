@@ -1,7 +1,6 @@
 package mop.java.cmplx;
 
 import java.util.List;
-import java.util.Objects;
 
 /** AKA '(Abstract) Edge'. An unordered pair of distinct zero simplexes.
  * <br>
@@ -9,10 +8,10 @@ import java.util.Objects;
  * <code>z0 < z1</code>.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-11-19
+ * @version 2026-12-08
  */
 public final record UndirectedOneSimplex (ZeroSimplex z0,
-                                         ZeroSimplex z1)
+                                          ZeroSimplex z1)
   implements Cell, Comparable<UndirectedOneSimplex> {
 
   //--------------------------------------------------------------------
@@ -54,7 +53,13 @@ public final record UndirectedOneSimplex (ZeroSimplex z0,
   public final String toString () { return z0() + "-" + z1(); }
 
   @Override
-  public final int hashCode () { return Objects.hash(z0(),z1()); }
+  public final int hashCode () {
+    //return Objects.hash(z0(),z1()); }
+    int h = 17;
+    h += 31*z0().hashCode();
+    h += 31*z1().hashCode();
+    return h; }
+
 
   @Override
   public final boolean equals (final Object that) {
