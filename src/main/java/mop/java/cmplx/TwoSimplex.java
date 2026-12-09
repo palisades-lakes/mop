@@ -11,7 +11,7 @@ import java.util.List;
  */
 public final class TwoSimplex
   implements Cell, Comparable<TwoSimplex> {
-  // TODO: make record class
+  // TODO: make record class?
   //--------------------------------------------------------------------
 
   private static final ZeroSimplex[]
@@ -35,6 +35,18 @@ public final class TwoSimplex
   public final ZeroSimplex z1 () { return _z1; }
   private final ZeroSimplex _z2;
   public final ZeroSimplex z2 () { return _z2; }
+
+  //--------------------------------------------------------------------
+  // Experiment with mutable marker slot for visiting faces in a complex:
+  // Should be faster than maintaining a 'visited' Set
+  // TODO: use wrapper class instead?
+
+  private boolean _notVisited = true;
+  public final boolean notVisited () { return _notVisited; }
+  public final void visit () { _notVisited = false; }
+  public final void clearVisit () { _notVisited = true; }
+  public static final void clearVisits (final Iterable<TwoSimplex> faces) {
+    for (final TwoSimplex f : faces) { f.clearVisit(); } }
 
   //--------------------------------------------------------------------
   // Cell
@@ -86,10 +98,14 @@ public final class TwoSimplex
     return h; }
 
 
+  public final boolean equals (final TwoSimplex f) {
+    return (this == f) ||
+      ((z0() == f.z0()) && (z1() == f.z1()) && (z2() == f.z2())); }
+
   @Override
   public final boolean equals (final Object that) {
-    assert that instanceof Cell;
-    return equivalent((Cell) that); }
+    //assert that instanceof Cell;
+    return equals((TwoSimplex) that); }
 
   //--------------------------------------------------------------------
   // construction
