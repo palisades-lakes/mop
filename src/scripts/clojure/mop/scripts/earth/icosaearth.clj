@@ -1,12 +1,12 @@
 (set! *warn-on-reflection* true)
 ;;----------------------------------------------------------------
-;; mvn install & clj src\scripts\clojure\mop\scripts\earth\icosaearth.clj
+;; call mvn install && clj src\scripts\clojure\mop\scripts\earth\icosaearth.clj
 ;;----------------------------------------------------------------
 (ns mop.scripts.earth.icosaearth
   {:doc "Mesh Viewer demo using lwjgl and glfw.
   Started with https://clojurecivitas.github.io/opengl_visualization/main.html"
    :author "palisades dot lakes at gmail dot com"
-   :version "2026-03-10"}
+   :version "2026-012-09"}
 
   (:require
    [mop.cmplx.complex :as cmplx]
@@ -40,7 +40,7 @@
       ;; unit vectors pointing out
       dual (update-vals s2 s2/s2-to-r3)
       ]
-  
+
   (glfw/arcball-loop
    {:title "earth"
     :cmplx (.cmplx icosahedron)

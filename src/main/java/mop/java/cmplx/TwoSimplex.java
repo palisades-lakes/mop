@@ -37,18 +37,6 @@ public final class TwoSimplex
   public final ZeroSimplex z2 () { return _z2; }
 
   //--------------------------------------------------------------------
-  // Experiment with mutable marker slot for visiting faces in a complex:
-  // Should be faster than maintaining a 'visited' Set
-  // TODO: use wrapper class instead?
-
-  private boolean _notVisited = true;
-  public final boolean notVisited () { return _notVisited; }
-  public final void visit () { _notVisited = false; }
-  public final void clearVisit () { _notVisited = true; }
-  public static final void clearVisits (final Iterable<TwoSimplex> faces) {
-    for (final TwoSimplex f : faces) { f.clearVisit(); } }
-
-  //--------------------------------------------------------------------
   // Cell
   //--------------------------------------------------------------------
   /** Note: returns immutable list. */

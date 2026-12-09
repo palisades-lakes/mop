@@ -1,16 +1,16 @@
 package mop.java.geom.mesh;
 
+import java.util.Set;
+
 import clojure.lang.IFn;
 import mop.java.cmplx.Cell;
 import mop.java.cmplx.CellComplex;
 import mop.java.cmplx.ZeroSimplex;
 
-import java.util.SortedSet;
-
 /** Embedded cell complex.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-10-14
+ * @version 2026-12-09
  */
 
 public interface Mesh {
@@ -21,11 +21,11 @@ public interface Mesh {
   /** Maps zero simplices (vertices) to points in some space. */
   public IFn embedding ();
 
-  public default SortedSet<ZeroSimplex> vertices () {
+  public default Set<ZeroSimplex> vertices () {
     return cmplx().vertices(); }
 
   /** Return an unmodifiable set. */
-  public default SortedSet<? extends Cell> faces () {
+  public default Set<? extends Cell> faces () {
     return cmplx().faces(); }
 
   //--------------------------------------------------------------------

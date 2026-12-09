@@ -7,16 +7,16 @@ import java.util.*;
  * Minimal representation: vertices and faces only.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-10-14
+ * @version 2026-12-09
  */
 public final class SimplicialComplex2D implements CellComplex {
 
   // TODO: ordered sets
-  private final SortedSet<ZeroSimplex> _vertices;
-  public final SortedSet<ZeroSimplex> vertices () { return _vertices; }
+  private final Set<ZeroSimplex> _vertices;
+  public final Set<ZeroSimplex> vertices () { return _vertices; }
 
-  private final SortedSet<TwoSimplex> _faces;
-  public final SortedSet<TwoSimplex> faces () { return _faces; }
+  private final Set<TwoSimplex> _faces;
+  public final Set<TwoSimplex> faces () { return _faces; }
 
   //--------------------------------------------------------------------
   // Object
@@ -35,13 +35,13 @@ public final class SimplicialComplex2D implements CellComplex {
    */
 
   private SimplicialComplex2D (final Collection<TwoSimplex> faces) {
-    final SortedSet<ZeroSimplex> vertices = new TreeSet<>();
+    final Set<ZeroSimplex> vertices = new HashSet<>();
     for (final TwoSimplex f : faces) {
       vertices.add(f.z0());
       vertices.add(f.z1());
       vertices.add(f.z2()); }
-    _vertices = Collections.unmodifiableSortedSet(vertices);
-    _faces = Collections.unmodifiableSortedSet(new TreeSet<>(faces)); }
+    _vertices = Collections.unmodifiableSet(vertices);
+    _faces = Set.copyOf(faces); }
 
   /** Accumulate the sorted vertices from the provided faces.
    * Do not retain a reference to <code>faces</code>.
