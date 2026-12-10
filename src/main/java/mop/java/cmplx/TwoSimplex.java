@@ -7,9 +7,11 @@ import java.util.List;
  * triple of zero simplexes.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-12-08
+ * @version 2026-12-10
  */
-public final class TwoSimplex
+public final record TwoSimplex (ZeroSimplex z0,
+                                ZeroSimplex z1,
+                                ZeroSimplex z2)
   implements Cell, Comparable<TwoSimplex> {
   // TODO: make record class?
   //--------------------------------------------------------------------
@@ -26,15 +28,6 @@ public final class TwoSimplex
     else {
       z[0] = z2; z[1] = z0; z[2] = z1; }
     return z; }
-
-  //--------------------------------------------------------------------
-
-  private final ZeroSimplex _z0;
-  public final ZeroSimplex z0 () { return _z0; }
-  private final ZeroSimplex _z1;
-  public final ZeroSimplex z1 () { return _z1; }
-  private final ZeroSimplex _z2;
-  public final ZeroSimplex z2 () { return _z2; }
 
   //--------------------------------------------------------------------
   // Cell
@@ -99,14 +92,14 @@ public final class TwoSimplex
   // construction
   //--------------------------------------------------------------------
 
-  private TwoSimplex (final ZeroSimplex z0,
-                      final ZeroSimplex z1,
-                      final ZeroSimplex z2) {
+  public TwoSimplex (final ZeroSimplex z0,
+                     final ZeroSimplex z1,
+                     final ZeroSimplex z2) {
     assert ! z0.equals(z1);
     assert ! z1.equals(z2);
     assert ! z2.equals(z0);
     final ZeroSimplex[] z = minimalCircularPermutation(z0, z1, z2);
-    _z0 = z[0]; _z1 = z[1]; _z2 = z[2]; }
+    this.z0 = z[0]; this.z1 = z[1]; this.z2 = z[2]; }
 
   public static final TwoSimplex make (final ZeroSimplex z0,
                                        final ZeroSimplex z1,
