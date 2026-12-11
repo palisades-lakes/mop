@@ -9,9 +9,12 @@ import java.util.Objects;
  * of zero simplexes.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-11-19
+ * @version 2026-12-10
  */
-public final class Quad
+public final record Quad (ZeroSimplex z0,
+                          ZeroSimplex z1,
+                          ZeroSimplex z2,
+                          ZeroSimplex z3)
   implements Cell, Comparable<Quad> {
   // TODO: make record class
   //--------------------------------------------------------------------
@@ -34,17 +37,6 @@ public final class Quad
     else {
       z[0] = z3; z[1] = z0; z[2] = z1; z[3] = z2; }
     return z; }
-
-  //--------------------------------------------------------------------
-
-  private final ZeroSimplex _z0;
-  public final ZeroSimplex z0 () { return _z0; }
-  private final ZeroSimplex _z1;
-  public final ZeroSimplex z1 () { return _z1; }
-  private final ZeroSimplex _z2;
-  public final ZeroSimplex z2 () { return _z2; }
-  private final ZeroSimplex _z3;
-  public final ZeroSimplex z3 () { return _z3; }
 
   //--------------------------------------------------------------------
   // Cell
@@ -108,10 +100,10 @@ public final class Quad
   // construction
   //--------------------------------------------------------------------
 
-  private Quad (final ZeroSimplex z0,
-                final ZeroSimplex z1,
-                final ZeroSimplex z2,
-                final ZeroSimplex z3) {
+  public Quad (final ZeroSimplex z0,
+               final ZeroSimplex z1,
+               final ZeroSimplex z2,
+               final ZeroSimplex z3) {
     assert z0 != z1;
     assert z0 != z2;
     assert z0 != z3;
@@ -119,7 +111,7 @@ public final class Quad
     assert z1 != z3;
     assert z2 != z3;
     final ZeroSimplex[] z = minimalCircularPermutation(z0, z1, z2, z3);
-    _z0 = z[0]; _z1 = z[1]; _z2 = z[2]; _z3 = z[3]; }
+    this.z0 = z[0]; this.z1 = z[1]; this.z2 = z[2]; this.z3 = z[3]; }
 
   public static final mop.java.cmplx.Quad make (final ZeroSimplex z0,
                                                 final ZeroSimplex z1,

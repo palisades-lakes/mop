@@ -22,7 +22,7 @@ import org.apache.commons.geometry.spherical.twod.Point2S;
  */
 
 @SuppressWarnings("PatternVariableCanBeUsed")
-public record Point2U (double _u, double _v)
+public final record Point2U (double _u, double _v)
 
   implements Point<Point2U> {
 

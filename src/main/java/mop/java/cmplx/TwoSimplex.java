@@ -78,7 +78,6 @@ public final record TwoSimplex (ZeroSimplex z0,
     h += 31*z2().hashCode();
     return h; }
 
-
   public final boolean equals (final TwoSimplex f) {
     return (this == f) ||
       ((z0() == f.z0()) && (z1() == f.z1()) && (z2() == f.z2())); }

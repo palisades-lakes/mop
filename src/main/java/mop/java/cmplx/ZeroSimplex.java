@@ -9,22 +9,10 @@ import java.util.concurrent.atomic.AtomicInteger;
  * dangerous with multiple meshes that may share vertices, edges, etc.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-12-03
+ * @version 2026-12-10
  */
-public final class ZeroSimplex
+public final record ZeroSimplex (String prefix, int count)
   implements Cell, Comparable<ZeroSimplex> {
-  //--------------------------------------------------------------------
-
-private static final AtomicInteger _counter = new AtomicInteger(0);
-  private static int counter () { return _counter.getAndIncrement(); }
-
-  private final int _count;
-  private final int count () { return _count; }
-
-  private final String _prefix;
-
-  public final String prefix () { return _prefix; }
-
   //--------------------------------------------------------------------
   // Cell
   //--------------------------------------------------------------------
@@ -49,7 +37,7 @@ private static final AtomicInteger _counter = new AtomicInteger(0);
 
   @Override
   public final int compareTo (final ZeroSimplex that) {
-    return _count - that.count(); }
+    return count - that.count(); }
 
   //--------------------------------------------------------------------
   // Object
@@ -71,11 +59,11 @@ private static final AtomicInteger _counter = new AtomicInteger(0);
   // construction
   //--------------------------------------------------------------------
 
-  private ZeroSimplex (final String prefix) {
-    _count = counter(); _prefix = prefix; }
+  private static final AtomicInteger _counter = new AtomicInteger(0);
+  private static int counter () { return _counter.getAndIncrement(); }
 
   public static final ZeroSimplex make (final String prefix) {
-    return new ZeroSimplex(prefix); }
+    return new ZeroSimplex(prefix,counter()); }
 
   public static final ZeroSimplex make () {
     return make("z"); }
