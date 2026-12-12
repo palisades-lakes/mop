@@ -7,7 +7,7 @@ import java.util.List;
  * triple of zero simplexes.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-12-10
+ * @version 2026-12-11
  */
 public final record TwoSimplex (ZeroSimplex z0,
                                 ZeroSimplex z1,
@@ -73,14 +73,14 @@ public final record TwoSimplex (ZeroSimplex z0,
 //    return Objects.hash(z0(), z1(), z2());
     //return Objects.hash(z0(),z1()); }
     int h = 17;
-    h += 31*z0().hashCode();
-    h += 31*z1().hashCode();
-    h += 31*z2().hashCode();
+    h += 31*z0.hashCode();
+    h += 31*z1.hashCode();
+    h += 31*z2.hashCode();
     return h; }
 
   public final boolean equals (final TwoSimplex f) {
     return (this == f) ||
-      ((z0() == f.z0()) && (z1() == f.z1()) && (z2() == f.z2())); }
+      ((z0 == f.z0) && (z1 == f.z1) && (z2 == f.z2)); }
 
   @Override
   public final boolean equals (final Object that) {

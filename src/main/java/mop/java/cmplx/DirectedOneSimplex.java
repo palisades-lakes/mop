@@ -52,17 +52,17 @@ public final record DirectedOneSimplex (ZeroSimplex z0,
 
   @Override
   public final int hashCode () {
-    //return Objects.hash(z0(),z1()); }
-  int h = 17;
-  h += 31*z0().hashCode();
-  h += 31*z1().hashCode();
+    int h = 17;
+    h += 31*z0.hashCode();
+    h += 31*z1.hashCode();
     return h; }
 
+  public final boolean equals (final DirectedOneSimplex that) {
+    return (this == that) || ((z0==that.z0) && (z1==that.z1)); }
 
-@Override
+  @Override
   public final boolean equals (final Object that) {
-    assert that instanceof Cell;
-    return equivalent((Cell) that); }
+    return equals((DirectedOneSimplex) that); }
 
   //--------------------------------------------------------------------
   // construction
