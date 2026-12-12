@@ -8,7 +8,7 @@ import java.util.List;
  * <code>z0 < z1</code>.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-12-08
+ * @version 2026-12-10
  */
 public final record UndirectedOneSimplex (ZeroSimplex z0,
                                           ZeroSimplex z1)
@@ -60,11 +60,12 @@ public final record UndirectedOneSimplex (ZeroSimplex z0,
     h += 31*z1().hashCode();
     return h; }
 
+  public final boolean equals (final UndirectedOneSimplex that) {
+    return (this == that) || ((z0==that.z0) && (z1==that.z1)); }
 
   @Override
   public final boolean equals (final Object that) {
-    assert that instanceof Cell;
-    return equivalent((Cell) that); }
+    return equals((UndirectedOneSimplex) that); }
 
   //--------------------------------------------------------------------
   // construction

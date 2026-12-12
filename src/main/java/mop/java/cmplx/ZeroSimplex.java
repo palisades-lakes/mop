@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * dangerous with multiple meshes that may share vertices, edges, etc.
  *
  * @author palisades dot lakes at gmail dot com
- * @version 2026-12-10
+ * @version 2026-12-11
  */
 public final record ZeroSimplex (String prefix, int count)
   implements Cell, Comparable<ZeroSimplex> {
@@ -51,9 +51,7 @@ public final record ZeroSimplex (String prefix, int count)
 
   @Override
   public final boolean equals (final Object that) {
-    assert null != that : "that: null";
-    assert that instanceof Cell : "that: " + that;
-    return equivalent((Cell) that); }
+    return this==that; }
 
   //--------------------------------------------------------------------
   // construction
